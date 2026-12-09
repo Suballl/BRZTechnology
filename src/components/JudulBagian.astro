@@ -1,0 +1,14 @@
+---
+// Judul + keterangan singkat di awal setiap bagian halaman.
+interface Props {
+  judul: string;
+  keterangan?: string;
+  tengah?: boolean;
+}
+const { judul, keterangan, tengah = false } = Astro.props;
+---
+
+<div class:list={['max-w-2xl', tengah && 'mx-auto text-center']}>
+  <h2 class="text-2xl font-extrabold text-dongker sm:text-3xl">{judul}</h2>
+  {keterangan && <p class="mt-2 text-teks">{keterangan}</p>}
+</div>

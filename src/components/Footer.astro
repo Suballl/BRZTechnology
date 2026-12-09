@@ -1,0 +1,59 @@
+---
+// Footer gelap: info singkat, daftar layanan, dan kontak.
+import { KONTAK, linkWhatsApp } from '../data/kontak';
+
+const LAYANAN = [
+  { label: 'Sewa Laptop', href: '/sewa' },
+  { label: 'Jual Beli Laptop', href: '/katalog/beli' },
+  { label: 'Servis Laptop', href: '/servis' },
+  { label: 'Pembuatan Software', href: '/software' },
+  { label: 'Tentang Kami', href: '/kontak' },
+];
+
+const tahun = new Date().getFullYear();
+---
+
+<footer class="bg-dongker pb-20 text-white/80">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[2fr_1fr_1fr]">
+    <div>
+      <!-- Logo diberi kotak putih karena tulisannya biru, tidak terbaca di latar gelap -->
+      <a href="/" class="inline-block rounded-lg bg-white px-2 py-1" aria-label="BRZTechnology - ke Beranda">
+        <img src="/logo.png" alt="Logo BRZTechnology" width="400" height="222" class="h-12 w-auto" loading="lazy" />
+      </a>
+      <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/70">
+        Sewa laptop, jual beli laptop, servis laptop, dan pembuatan software di {KONTAK.lokasi}.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-bold text-oren">Layanan</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {LAYANAN.map((item) => (
+          <li>
+            <a href={item.href} class="hover:text-white">{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-bold text-oren">Kontak</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li>
+          <a href={linkWhatsApp()} target="_blank" rel="noopener" class="font-mono hover:text-white">
+            {KONTAK.waTampil} (WhatsApp)
+          </a>
+        </li>
+        <li>{KONTAK.jamOperasional}</li>
+        <li>{KONTAK.lokasi}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-5 text-xs text-white/50 sm:flex-row sm:justify-between">
+      <p>&copy; {tahun} {KONTAK.nama}. Hak cipta dilindungi.</p>
+      <p>Sewa · Jual Beli · Servis · Software</p>
+    </div>
+  </div>
+</footer>

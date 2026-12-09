@@ -1,0 +1,109 @@
+﻿---
+// Servis Laptop (alamat: /servis)
+import Layout from '../layouts/Layout.astro';
+import JudulBagian from '../components/JudulBagian.astro';
+import KartuLayanan from '../components/KartuLayanan.astro';
+import IkonWhatsApp from '../components/IkonWhatsApp.astro';
+import { linkWhatsApp } from '../data/kontak';
+import {
+  SERVIS_SOFTWARE,
+  SERVIS_HARDWARE,
+  INFO_SAAT_CHAT,
+  PESAN_SERVIS,
+  linkTanyaServis,
+} from '../data/servis';
+
+const linkKonsultasi = linkWhatsApp(PESAN_SERVIS);
+---
+
+<Layout
+  judul="Servis Laptop Tangerang – Software & Hardware | BRZTechnology"
+  deskripsi="Servis laptop di Tangerang: instal ulang, pembersihan virus, ganti LCD, keyboard, baterai, upgrade RAM/SSD, hingga mati total. Konsultasi harga lewat WhatsApp."
+>
+  <!-- HERO -->
+  <section class="border-b border-garis bg-kertas">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-16 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <span class="inline-block rounded-full bg-oren-muda px-3 py-1 text-xs font-semibold text-oren-teks">
+          Software &amp; hardware
+        </span>
+        <h1 class="mt-4 text-3xl font-extrabold leading-tight text-dongker sm:text-5xl">Servis Laptop</h1>
+        <p class="mt-5 max-w-xl text-lg text-teks">
+          Perbaikan software dan hardware laptop di Tangerang. Ceritakan keluhan laptop Anda lewat WhatsApp untuk
+          konsultasi dan harga.
+        </p>
+        <a
+          href={linkKonsultasi}
+          target="_blank"
+          rel="noopener"
+          class="mt-8 inline-flex items-center justify-center gap-2 rounded-lg bg-oren px-6 py-3 font-bold text-dongker shadow-sm hover:bg-oren-tua"
+        >
+          <IkonWhatsApp class="h-5 w-5" />
+          Konsultasi Keluhan Laptop
+        </a>
+      </div>
+
+      <div class="rounded-2xl border border-garis bg-white p-6 sm:p-8">
+        <h2 class="font-bold text-dongker">Siapkan info ini saat chat</h2>
+        <p class="mt-1 text-sm text-teks">Agar kami bisa memberi gambaran perbaikan dan harga lebih cepat.</p>
+        <ol class="mt-5 space-y-3">
+          {INFO_SAAT_CHAT.map((info, i) => (
+            <li class="flex items-center gap-3 text-sm text-dongker">
+              <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-kertas font-mono text-xs font-bold text-biru">
+                {i + 1}
+              </span>
+              {info}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOFTWARE -->
+  <section class="bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+      <JudulBagian judul="Servis Software" keterangan="Untuk masalah sistem, aplikasi, dan virus." />
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {SERVIS_SOFTWARE.map((s) => (
+          <KartuLayanan judul={s.judul} isi={s.isi} ikon={s.ikon} href={linkTanyaServis(s.judul)} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- HARDWARE -->
+  <section class="border-y border-garis bg-kertas">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+      <JudulBagian judul="Servis Hardware" keterangan="Untuk kerusakan dan penggantian komponen laptop." />
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {SERVIS_HARDWARE.map((s) => (
+          <KartuLayanan judul={s.judul} isi={s.isi} ikon={s.ikon} href={linkTanyaServis(s.judul)} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- HARGA + AJAKAN -->
+  <section class="bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+      <div class="flex flex-col gap-6 rounded-2xl border border-garis bg-kertas p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <h2 class="text-2xl font-extrabold text-dongker">Berapa biaya servisnya?</h2>
+          <p class="mt-2 max-w-xl text-teks">
+            Harga tergantung jenis kerusakan. Konsultasikan dulu keluhan laptop Anda lewat WhatsApp.
+          </p>
+        </div>
+        <a
+          href={linkKonsultasi}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-oren px-6 py-3 font-bold text-dongker shadow-sm hover:bg-oren-tua"
+        >
+          <IkonWhatsApp class="h-5 w-5" />
+          Konsultasi via WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

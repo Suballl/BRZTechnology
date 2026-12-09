@@ -1,0 +1,160 @@
+---
+// Isi halaman katalog, dipakai oleh /katalog (Sewa) dan /katalog/beli (Beli).
+import KartuLaptop from './KartuLaptop.astro';
+import IkonWhatsApp from './IkonWhatsApp.astro';
+import { UNIT_SEWA, UNIT_BELI } from '../data/laptop';
+import { TARIF } from '../data/sewa';
+import { linkWhatsApp } from '../data/kontak';
+import { formatRupiah } from '../lib/format';
+
+interface Props {
+  mode: 'sewa' | 'beli';
+}
+const { mode } = Astro.props;
+
+const unit = mode === 'sewa' ? UNIT_SEWA : UNIT_BELI;
+const jumlahTersedia = unit.filter((u) => u.status === 'tersedia').length;
+const jumlahDisewa = unit.filter((u) => u.status === 'disewa').length;
+
+const TAB = [
+  { mode: 'sewa', label: 'Sewa', href: '/katalog' },
+  { mode: 'beli', label: 'Beli', href: '/katalog/beli' },
+];
+
+// Tombol saring hanya muncul jika ada unit tersedia DAN unit sedang disewa.
+const SARINGAN = [
+  { nilai: 'semua', label: 'Semua', jumlah: unit.length },
+  { nilai: 'tersedia', label: 'Tersedia', jumlah: jumlahTersedia },
+  { nilai: 'disewa', label: 'Sedang disewa', jumlah: jumlahDisewa },
+];
+const tampilSaringan = jumlahTersedia > 0 && jumlahDisewa > 0;
+
+const ajakan =
+  mode === 'sewa'
+    ? {
+        judul: 'Belum menemukan yang cocok?',
+        isi: 'Ceritakan kebutuhan Anda. Akan kami sesuaikan laptop terbaik untuk Anda.',
+        pesan: 'Halo BRZTechnology, saya ingin sewa laptop untuk kebutuhan: ',
+      }
+    : {
+        judul: 'Mencari laptop dengan spesifikasi tertentu?',
+        isi: 'Sebutkan kebutuhan dan anggaran Anda lewat WhatsApp.',
+        pesan: 'Halo BRZTechnology, saya ingin beli laptop untuk kebutuhan: ',
+      };
+---
+
+<!-- JUDUL HALAMAN + TAB -->
+<section class="border-b border-garis bg-kertas">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:py-14">
+    <h1 class="text-3xl font-extrabold text-dongker sm:text-4xl">Katalog Laptop</h1>
+    <p class="mt-3 max-w-2xl text-teks">
+      {mode === 'sewa'
+        ? 'Pilih unit yang ingin disewa, lalu pesan lewat WhatsApp.'
+        : 'Pilih unit yang ingin dibeli. Kondisi dan minus tertulis di setiap unit.'}
+    </p>
+
+    <nav class="mt-6 inline-flex rounded-xl border border-garis bg-white p-1" aria-label="Pilih katalog">
+      {TAB.map((t) => (
+        <a
+          href={t.href}
+          aria-current={t.mode === mode ? 'page' : undefined}
+          class:list={[
+            'rounded-lg px-6 py-2 text-sm font-semibold transition-colors sm:px-8',
+            t.mode === mode ? 'bg-dongker text-white' : 'text-teks hover:text-dongker',
+          ]}
+        >
+          {t.label}
+        </a>
+      ))}
+    </nav>
+
+    {mode === 'sewa' ? (
+      <div class="mt-6 flex flex-col gap-3 rounded-xl border border-garis bg-white p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span class="font-semibold text-dongker">Tarif sama untuk semua unit:</span>
+          {TARIF.map((t) => (
+            <span class="text-teks">
+              <span class="font-mono font-bold text-dongker">{formatRupiah(t.harga)}</span>/{t.satuan}
+            </span>
+          ))}
+        </div>
+        <a href="/sewa" class="shrink-0 font-semibold text-biru hover:underline">Syarat sewa &rarr;</a>
+      </div>
+    ) : (
+      <p class="mt-6 rounded-xl border border-garis bg-white p-4 text-sm text-teks">
+        Unit yang sedang disewa tetap bisa dipesan. Tanggal siapnya tertulis di kartu unit.
+      </p>
+    )}
+  </div>
+</section>
+
+<!-- DAFTAR UNIT -->
+<section class="bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:py-14">
+    {tampilSaringan && (
+      <div class="mb-6 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Saring berdasarkan status">
+        {SARINGAN.map((s, i) => (
+          <button
+            type="button"
+            data-saring={s.nilai}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            class="shrink-0 rounded-full border border-garis px-4 py-2 text-sm font-semibold text-teks transition-colors hover:border-biru aria-pressed:border-dongker aria-pressed:bg-dongker aria-pressed:text-white"
+          >
+            {s.label} <span class="font-mono text-xs opacity-70">({s.jumlah})</span>
+          </button>
+        ))}
+      </div>
+    )}
+
+    {unit.length > 0 ? (
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {unit.map((u) => (
+          <li data-status={u.status} class="flex">
+            <KartuLaptop unit={u} mode={mode} />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="rounded-xl border border-dashed border-garis p-10 text-center text-teks">
+        Belum ada unit yang ditampilkan. Silakan tanya lewat WhatsApp.
+      </p>
+    )}
+  </div>
+</section>
+
+<!-- AJAKAN -->
+<section class="border-t border-garis bg-kertas">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+    <div class="flex flex-col gap-6 rounded-2xl border border-garis bg-white p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <h2 class="text-2xl font-extrabold text-dongker">{ajakan.judul}</h2>
+        <p class="mt-2 text-teks">{ajakan.isi}</p>
+      </div>
+      <a
+        href={linkWhatsApp(ajakan.pesan)}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-oren px-6 py-3 font-bold text-dongker shadow-sm hover:bg-oren-tua"
+      >
+        <IkonWhatsApp class="h-5 w-5" />
+        Tanya via WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Saring kartu berdasarkan status saat tombol ditekan.
+  const tombol = document.querySelectorAll<HTMLButtonElement>('[data-saring]');
+  const kartu = document.querySelectorAll<HTMLElement>('[data-status]');
+
+  tombol.forEach((t) => {
+    t.addEventListener('click', () => {
+      const pilihan = t.dataset.saring;
+      tombol.forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
+      kartu.forEach((k) => {
+        k.hidden = pilihan !== 'semua' && k.dataset.status !== pilihan;
+      });
+    });
+  });
+</script>

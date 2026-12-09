@@ -1,0 +1,216 @@
+[
+  {
+    "id": "thinkpad-x1-carbon-i7-gen10",
+    "nama": "ThinkPad X1 Carbon Gen 10",
+    "foto": [
+      "/foto/laptop/x1-carbon-gen10-1.webp",
+      "/foto/laptop/x1-carbon-gen10-2.webp",
+      "/foto/laptop/x1-carbon-gen10-3.webp"
+    ],
+    "prosesor": "Core i7 Gen 10",
+    "ram": "16GB",
+    "penyimpanan": "SSD 512GB",
+    "layar": "14 inci, layar sentuh",
+    "fitur": [
+      "Keyboard backlight",
+      "Fingerprint",
+      "Layar 180°",
+      "Baterai 5+ jam"
+    ],
+    "kondisi": "Bekas, mulus. Unit + charger",
+    "minus": "Tidak ada",
+    "hargaJual": 8000000,
+    "status": "tersedia",
+    "tanggalTersedia": null,
+    "bisaDisewa": false,
+    "bisaDibeli": true,
+    "contoh": false
+  },
+  {
+    "id": "thinkpad-x1-carbon-i7-gen8",
+    "nama": "ThinkPad X1 Carbon Gen 8",
+    "foto": [
+      "/foto/laptop/x1-carbon-gen8-1.webp",
+      "/foto/laptop/x1-carbon-gen8-2.webp",
+      "/foto/laptop/x1-carbon-gen8-3.webp"
+    ],
+    "prosesor": "Core i7 Gen 8",
+    "ram": "16GB",
+    "penyimpanan": "SSD 256GB",
+    "layar": "14 inci",
+    "fitur": [
+      "Keyboard backlight",
+      "Fingerprint",
+      "Layar 180°"
+    ],
+    "kondisi": "Bekas, mulus. Unit + charger",
+    "minus": "Tidak ada",
+    "hargaJual": 5000000,
+    "status": "tersedia",
+    "tanggalTersedia": null,
+    "bisaDisewa": false,
+    "bisaDibeli": true,
+    "contoh": false
+  },
+  {
+    "id": "thinkpad-x390-i5-gen8",
+    "nama": "ThinkPad X390",
+    "foto": [
+      "/foto/laptop/x390-1.webp",
+      "/foto/laptop/x390-2.webp"
+    ],
+    "prosesor": "Core i5 Gen 8",
+    "ram": "8GB",
+    "penyimpanan": "SSD 256GB",
+    "layar": "13,3 inci",
+    "fitur": [
+      "Fingerprint",
+      "Layar 180°"
+    ],
+    "kondisi": "Bekas. Unit + charger",
+    "minus": "",
+    "hargaJual": 4000000,
+    "status": "tersedia",
+    "tanggalTersedia": null,
+    "bisaDisewa": true,
+    "bisaDibeli": true,
+    "contoh": false
+  },
+  {
+    "id": "infinix-inbook-x2-i3-gen10",
+    "nama": "Infinix Inbook X2",
+    "foto": [
+      "/foto/laptop/infinix-inbook-x2-1.webp",
+      "/foto/laptop/infinix-inbook-x2-2.webp"
+    ],
+    "prosesor": "Core i3 Gen 10",
+    "ram": "4GB",
+    "penyimpanan": "SSD 256GB",
+    "layar": "14 inci",
+    "fitur": [
+      "Keyboard backlight",
+      "Layar 180°"
+    ],
+    "kondisi": "Bekas, mulus. Unit + charger",
+    "minus": "Tidak ada",
+    "hargaJual": 3900000,
+    "status": "tersedia",
+    "tanggalTersedia": null,
+    "bisaDisewa": true,
+    "bisaDibeli": true,
+    "contoh": false
+  },
+  {
+    "id": "acer-swift-sf314-54-i5-gen8",
+    "nama": "Acer Swift SF314-54",
+    "foto": [
+      "/foto/laptop/acer-swift-sf314-1.webp",
+      "/foto/laptop/acer-swift-sf314-2.webp",
+      "/foto/laptop/acer-swift-sf314-3.webp"
+    ],
+    "prosesor": "Core i5 Gen 8",
+    "ram": "8GB",
+    "penyimpanan": "SSD 128GB (1 slot kosong)",
+    "layar": "14 inci, Full HD",
+    "fitur": [
+      "VGA Nvidia MX150",
+      "Fingerprint",
+      "Layar 180°",
+      "Warna biru"
+    ],
+    "kondisi": "Bekas. Unit + charger",
+    "minus": "",
+    "hargaJual": 4300000,
+    "status": "tersedia",
+    "tanggalTersedia": null,
+    "bisaDisewa": true,
+    "bisaDibeli": true,
+    "contoh": false
+  },
+  {
+    "id": "asus-x409uj-i3-7020u",
+    "nama": "Asus X409UJ",
+    "foto": [
+      "/foto/laptop/asus-x409uj-1.webp",
+      "/foto/laptop/asus-x409uj-2.webp"
+    ],
+    "prosesor": "Core i3-7020U",
+    "ram": "4GB (1 slot kosong)",
+    "penyimpanan": "SSD 512GB",
+    "layar": "14 inci",
+    "fitur": [
+      "VGA Nvidia MX230",
+      "Fingerprint",
+      "Fullset"
+    ],
+    "kondisi": "Bekas. Fullset (dus, charger, tas)",
+    "minus": "",
+    "hargaJual": 3800000,
+    "status": "tersedia",
+    "tanggalTersedia": null,
+    "bisaDisewa": true,
+    "bisaDibeli": true,
+    "contoh": false
+  },
+  {
+    "id": "asus-x409ja-i3-1005g1",
+    "nama": "Asus X409JA",
+    "foto": [
+      "/foto/laptop/asus-x409ja-1.webp",
+      "/foto/laptop/asus-x409ja-2.webp",
+      "/foto/laptop/asus-x409ja-3.webp"
+    ],
+    "prosesor": "Core i3-1005G1",
+    "ram": "4GB (1 slot kosong)",
+    "penyimpanan": "SSD 128GB (1 slot kosong)",
+    "layar": "14 inci",
+    "kondisi": "Bekas. Unit + charger",
+    "minus": "",
+    "hargaJual": 3800000,
+    "status": "tersedia",
+    "tanggalTersedia": null,
+    "bisaDisewa": true,
+    "bisaDibeli": true,
+    "contoh": false
+  },
+  {
+    "id": "lenovo-ideapad-s145-14ikb-i3-7020u",
+    "nama": "Lenovo Ideapad S145-14IKB",
+    "foto": [
+      "/foto/laptop/lenovo-ideapad-s145-1.webp",
+      "/foto/laptop/lenovo-ideapad-s145-2.webp"
+    ],
+    "prosesor": "Core i3-7020U",
+    "ram": "4GB (1 slot kosong)",
+    "penyimpanan": "SSD 512GB",
+    "layar": "14 inci",
+    "kondisi": "Bekas. Unit + charger",
+    "minus": "",
+    "hargaJual": 3500000,
+    "status": "tersedia",
+    "tanggalTersedia": null,
+    "bisaDisewa": true,
+    "bisaDibeli": true,
+    "contoh": false
+  },
+  {
+    "id": "asus-x453m-celeron-n2840",
+    "nama": "Asus X453M",
+    "foto": [
+      "/foto/laptop/asus-x453m-2.webp",
+      "/foto/laptop/asus-x453m-1.webp"
+    ],
+    "prosesor": "Intel Celeron N2840",
+    "ram": "4GB",
+    "penyimpanan": "SSD 128GB",
+    "layar": "14 inci",
+    "kondisi": "Bekas. Unit + charger",
+    "minus": "",
+    "hargaJual": 2300000,
+    "status": "tersedia",
+    "tanggalTersedia": null,
+    "bisaDisewa": true,
+    "bisaDibeli": true,
+    "contoh": false
+  }
+]

@@ -1,0 +1,138 @@
+﻿---
+// Tentang dan Kontak (alamat: /kontak)
+import Layout from '../layouts/Layout.astro';
+import JudulBagian from '../components/JudulBagian.astro';
+import IkonWhatsApp from '../components/IkonWhatsApp.astro';
+import { KONTAK, linkWhatsApp } from '../data/kontak';
+import { ANTAR_JEMPUT } from '../data/sewa';
+
+const LAYANAN = [
+  { judul: 'Sewa Laptop', isi: 'Harian, mingguan, atau bulanan. Bisa diantar.', href: '/sewa' },
+  { judul: 'Jual Beli Laptop', isi: 'Stok laptop dengan spesifikasi dan kondisi jelas.', href: '/katalog/beli' },
+  { judul: 'Servis Laptop', isi: 'Perbaikan software dan hardware.', href: '/servis' },
+  { judul: 'Pembuatan Software', isi: 'Untuk UMKM, sekolah, instansi, dan perusahaan.', href: '/software' },
+];
+
+const IKON = {
+  jam: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  area: '<path d="M12 21s-7-6.3-7-11.5A7 7 0 0 1 19 9.5C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  alamat: '<path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V10z"/>',
+};
+---
+
+<Layout
+  judul="Tentang & Kontak BRZTechnology – Tangerang"
+  deskripsi="BRZTechnology: sewa laptop, jual beli laptop, servis laptop, dan pembuatan software di Tangerang. Hubungi lewat WhatsApp, buka setiap hari 08.00–23.00 WIB."
+>
+  <!-- JUDUL HALAMAN -->
+  <section class="border-b border-garis bg-kertas">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:py-14">
+      <h1 class="text-3xl font-extrabold text-dongker sm:text-4xl">Tentang &amp; Kontak</h1>
+      <p class="mt-3 max-w-2xl text-teks">Kenali BRZTechnology dan hubungi kami lewat WhatsApp.</p>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section class="bg-white">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:py-16 lg:grid-cols-[1fr_1.2fr] lg:items-start">
+      <div>
+        <JudulBagian judul="Tentang BRZTechnology" />
+        <p class="mt-4 text-teks">
+          BRZTechnology adalah penyedia layanan sewa, jual beli, dan servis laptop, serta pembuatan software di
+          {KONTAK.lokasi}.
+        </p>
+        <div class="mt-6 inline-block rounded-xl border border-garis bg-white p-4">
+          <img src="/logo.png" alt="Logo BRZTechnology" width="400" height="222" class="h-20 w-auto" loading="lazy" />
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold text-oren-teks">Layanan kami</h3>
+        <ul class="mt-3 divide-y divide-garis overflow-hidden rounded-xl border border-garis">
+          {LAYANAN.map((l) => (
+            <li>
+              <a href={l.href} class="group flex items-center justify-between gap-4 p-5 hover:bg-kertas">
+                <span>
+                  <span class="block font-bold text-dongker">{l.judul}</span>
+                  <span class="mt-0.5 block text-sm text-teks">{l.isi}</span>
+                </span>
+                <span class="shrink-0 text-biru transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak" class="scroll-mt-20 border-t border-garis bg-kertas">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+      <JudulBagian judul="Hubungi Kami" />
+
+      <div class="mt-8 grid gap-4 lg:grid-cols-3">
+        <!-- WhatsApp -->
+        <div class="flex flex-col rounded-2xl border border-garis bg-white p-6 sm:p-8 lg:row-span-2">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-kertas text-biru">
+            <IkonWhatsApp class="h-6 w-6" />
+          </span>
+          <h3 class="mt-4 font-bold text-dongker">WhatsApp</h3>
+          <p class="mt-1 font-mono text-xl font-bold text-dongker">{KONTAK.waTampil}</p>
+          <p class="mt-2 text-sm text-teks">Untuk sewa, beli, servis, dan konsultasi software.</p>
+          <a
+            href={linkWhatsApp('Halo BRZTechnology, saya ingin bertanya.')}
+            target="_blank"
+            rel="noopener"
+            class="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-oren px-6 py-3 font-bold text-dongker shadow-sm hover:bg-oren-tua lg:mt-auto"
+          >
+            <IkonWhatsApp class="h-5 w-5" />
+            Chat WhatsApp
+          </a>
+        </div>
+
+        <!-- Jam operasional -->
+        <div class="rounded-2xl border border-garis bg-white p-6">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-kertas text-biru">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={IKON.jam} />
+          </span>
+          <h3 class="mt-4 font-bold text-dongker">Jam operasional</h3>
+          <p class="mt-1 text-teks">{KONTAK.jamOperasional}</p>
+        </div>
+
+        <!-- Area layanan -->
+        <div class="rounded-2xl border border-garis bg-white p-6">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-kertas text-biru">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={IKON.area} />
+          </span>
+          <h3 class="mt-4 font-bold text-dongker">Area layanan</h3>
+          <p class="mt-1 text-teks">{KONTAK.lokasi}</p>
+          <ul class="mt-2 space-y-1 text-sm text-teks">
+            {ANTAR_JEMPUT.slice(0, 2).map((a) => (
+              <li>{a.judul}: {a.isi.charAt(0).toLowerCase() + a.isi.slice(1)}</li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Alamat -->
+        <div class="rounded-2xl border border-garis bg-white p-6 lg:col-span-2">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-kertas text-biru">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={IKON.alamat} />
+          </span>
+          <h3 class="mt-4 font-bold text-dongker">Alamat</h3>
+          {KONTAK.alamat ? (
+            <>
+              <p class="mt-1 text-teks">{KONTAK.alamat}</p>
+              {KONTAK.linkPeta && (
+                <a href={KONTAK.linkPeta} target="_blank" rel="noopener" class="mt-3 inline-block text-sm font-semibold text-biru hover:underline">
+                  Buka di Google Maps &rarr;
+                </a>
+              )}
+            </>
+          ) : (
+            <p class="mt-1 text-teks">Alamat lengkap dan peta menyusul.</p>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

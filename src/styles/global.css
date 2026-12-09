@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/*
+  Warna dan font brand, diatur di SATU tempat ini.
+  Ganti kode warna di sini, seluruh website ikut berubah.
+  Contoh pemakaian di kelas Tailwind: bg-dongker, text-teks, bg-kertas, border-garis.
+
+  Aturan pakai:
+  - Oren HANYA untuk tombol utama dan label penting. Satu bagian halaman cukup satu tombol oren.
+  - Tanpa gradasi, ungu, neon, atau efek cahaya.
+  - Hijau WhatsApp hanya untuk tombol melayang.
+*/
+@theme {
+  /* Biru (dari logo) */
+  --color-dongker: #0E1E36;    /* biru tinta: judul, teks penting, footer */
+  --color-biru: #1D4370;       /* biru logo: tombol WA header, link, ikon */
+  --color-biru-tua: #16355A;   /* biru logo saat tombol disentuh */
+
+  /* Oren (dari logo) */
+  --color-oren: #F28A27;       /* tombol utama dan label penting */
+  --color-oren-tua: #D97316;   /* oren saat tombol disentuh */
+  --color-oren-muda: #FEF1E4;  /* latar label kecil */
+  --color-oren-teks: #A44F08;  /* tulisan oren di atas latar terang (agar terbaca) */
+
+  /* Netral hangat */
+  --color-kertas: #F7F6F3;     /* latar bagian yang berselang-seling */
+  --color-garis: #E7E4DE;      /* garis tepi kartu dan pemisah */
+  --color-teks: #4A4F57;       /* paragraf biasa */
+
+  /* Status unit di katalog */
+  --color-tersedia: #1F7A4D;
+  --color-disewa: #B45309;
+  --color-terjual: #6B7280;
+
+  --color-wa: #25D366;         /* hijau khas WhatsApp */
+
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}

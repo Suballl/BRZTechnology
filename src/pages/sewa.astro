@@ -1,0 +1,171 @@
+﻿---
+// Syarat dan Cara Sewa (alamat: /sewa)
+import Layout from '../layouts/Layout.astro';
+import JudulBagian from '../components/JudulBagian.astro';
+import DaftarTarif from '../components/DaftarTarif.astro';
+import LangkahSewa from '../components/LangkahSewa.astro';
+import IkonWhatsApp from '../components/IkonWhatsApp.astro';
+import { linkWhatsApp } from '../data/kontak';
+import { DOKUMEN_JAMINAN, JUMLAH_DOKUMEN_WAJIB, DENDA_PER_JAM, ANTAR_JEMPUT } from '../data/sewa';
+import { formatRupiah } from '../lib/format';
+
+const LOMPAT = [
+  { label: 'Tarif', href: '#tarif' },
+  { label: 'Syarat', href: '#syarat' },
+  { label: 'Antar Jemput', href: '#antar' },
+  { label: 'Cara Sewa', href: '#cara' },
+];
+
+const IKON = {
+  dokumen: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  perjanjian: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',
+  jam: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  perisai: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/>',
+};
+---
+
+<Layout
+  judul="Syarat & Cara Sewa Laptop di Tangerang | BRZTechnology"
+  deskripsi="Syarat sewa laptop di Tangerang: jaminan 2 dokumen, surat perjanjian, antar gratis hingga 7 km. Tarif mulai Rp130 ribu per hari."
+>
+  <!-- JUDUL HALAMAN -->
+  <section class="border-b border-garis bg-kertas">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:py-14">
+      <h1 class="text-3xl font-extrabold text-dongker sm:text-4xl">Syarat &amp; Cara Sewa</h1>
+      <p class="mt-3 max-w-2xl text-teks">
+        Semua yang perlu Anda ketahui sebelum menyewa laptop di BRZTechnology.
+      </p>
+      <nav class="mt-6 flex gap-2 overflow-x-auto pb-1" aria-label="Lompat ke bagian">
+        {LOMPAT.map((l) => (
+          <a href={l.href} class="shrink-0 rounded-full border border-garis bg-white px-4 py-2 text-sm font-semibold text-teks hover:border-biru hover:text-dongker">
+            {l.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  <!-- TARIF -->
+  <section id="tarif" class="scroll-mt-20 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+      <JudulBagian
+        judul="Tarif Sewa"
+        keterangan="Tarif sama untuk semua unit. Semua unit sudah SSD dengan RAM minimal 4GB."
+      />
+      <div class="mt-8">
+        <DaftarTarif />
+      </div>
+    </div>
+  </section>
+
+  <!-- SYARAT -->
+  <section id="syarat" class="scroll-mt-20 border-y border-garis bg-kertas">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+      <JudulBagian judul="Syarat Sewa" />
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        <div class="rounded-xl border border-garis bg-white p-6">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-kertas text-biru">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={IKON.dokumen} />
+          </span>
+          <h3 class="mt-4 font-bold text-dongker">Jaminan {JUMLAH_DOKUMEN_WAJIB} dokumen</h3>
+          <p class="mt-1 text-sm text-teks">Wajib {JUMLAH_DOKUMEN_WAJIB} dari {DOKUMEN_JAMINAN.length} dokumen berikut:</p>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {DOKUMEN_JAMINAN.map((d) => (
+              <li class="rounded-md border border-garis bg-kertas px-3 py-1 text-sm font-semibold text-dongker">{d}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-garis bg-white p-6">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-kertas text-biru">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={IKON.perjanjian} />
+          </span>
+          <h3 class="mt-4 font-bold text-dongker">Surat perjanjian sewa</h3>
+          <p class="mt-1 text-sm text-teks">Penyewa menandatangani surat perjanjian sewa.</p>
+        </div>
+
+        <div class="rounded-xl border border-garis bg-white p-6">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-kertas text-biru">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={IKON.jam} />
+          </span>
+          <h3 class="mt-4 font-bold text-dongker">Denda keterlambatan</h3>
+          <p class="mt-1 text-sm text-teks">
+            <span class="font-mono font-bold text-dongker">{formatRupiah(DENDA_PER_JAM)}</span> per jam keterlambatan.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-garis bg-white p-6">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-kertas text-biru">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={IKON.perisai} />
+          </span>
+          <h3 class="mt-4 font-bold text-dongker">Kerusakan &amp; kehilangan</h3>
+          <ul class="mt-1 list-disc space-y-1 pl-5 text-sm text-teks">
+            <li>Kerusakan diganti sesuai tingkat kerusakan.</li>
+            <li>Kehilangan diganti sesuai harga laptop yang berlaku saat itu.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="mt-6 flex items-start gap-2 rounded-xl border border-garis bg-white p-4 text-sm text-teks">
+        <svg class="mt-0.5 h-4 w-4 shrink-0 text-tersedia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+        Website ini tidak meminta unggah dokumen identitas apa pun.
+      </p>
+    </div>
+  </section>
+
+  <!-- ANTAR JEMPUT -->
+  <section id="antar" class="scroll-mt-20 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+      <JudulBagian judul="Antar Jemput" keterangan="Unit bisa diantar ke tempat Anda atau diambil sendiri." />
+      <dl class="mt-8 divide-y divide-garis overflow-hidden rounded-xl border border-garis">
+        {ANTAR_JEMPUT.map((a) => (
+          <div class="flex flex-col gap-1 p-5 sm:flex-row sm:items-center sm:gap-6">
+            <dt class="font-bold text-dongker sm:w-72 sm:shrink-0">{a.judul}</dt>
+            <dd class="text-sm text-teks">{a.isi}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- CARA SEWA -->
+  <section id="cara" class="scroll-mt-20 border-y border-garis bg-kertas">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+      <JudulBagian judul="Cara Sewa" keterangan="Enam langkah, dimulai dari chat WhatsApp." />
+      <div class="mt-8">
+        <LangkahSewa />
+      </div>
+    </div>
+  </section>
+
+  <!-- AJAKAN -->
+  <section class="bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+      <div class="flex flex-col gap-6 rounded-2xl border border-garis bg-kertas p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <h2 class="text-2xl font-extrabold text-dongker">Siap menyewa?</h2>
+          <p class="mt-2 text-teks">Chat kami untuk cek unit dan jadwal pengantaran.</p>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <a
+            href="/katalog"
+            class="inline-flex items-center justify-center rounded-lg border border-garis bg-white px-6 py-3 font-semibold text-dongker hover:border-biru"
+          >
+            Lihat Unit
+          </a>
+          <a
+            href={linkWhatsApp()}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center justify-center gap-2 rounded-lg bg-oren px-6 py-3 font-bold text-dongker shadow-sm hover:bg-oren-tua"
+          >
+            <IkonWhatsApp class="h-5 w-5" />
+            Sewa via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,240 @@
+---
+// Beranda. Urutan: hero, tarif, unit tersedia, cocok untuk, cara sewa, layanan lain, kontak.
+import Layout from '../layouts/Layout.astro';
+import IkonWhatsApp from '../components/IkonWhatsApp.astro';
+import JudulBagian from '../components/JudulBagian.astro';
+import KartuLaptop from '../components/KartuLaptop.astro';
+import LabelContoh from '../components/LabelContoh.astro';
+import { KONTAK, linkWhatsApp } from '../data/kontak';
+import { UNIT_SEWA } from '../data/laptop';
+import DaftarTarif from '../components/DaftarTarif.astro';
+import LangkahSewa from '../components/LangkahSewa.astro';
+import { FOTO_HERO } from '../data/foto';
+
+// Tampilkan maksimal 3 unit sewa (unit terjual sudah tidak ikut).
+const unitTampil = UNIT_SEWA.slice(0, 3);
+
+const FAKTA_HERO = [
+  'Antar gratis hingga 7 km',
+  'Buka setiap hari, 08.00–23.00 WIB',
+  'Tarif sama untuk semua unit',
+];
+
+const COCOK_UNTUK = [
+  {
+    judul: 'Mahasiswa & Siswa',
+    isi: 'Untuk tugas, ujian, atau saat laptop sendiri sedang diperbaiki.',
+    ikon: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>',
+  },
+  {
+    judul: 'Kantor',
+    isi: 'Untuk karyawan baru, acara, pelatihan, atau proyek sementara.',
+    ikon: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  },
+  {
+    judul: 'Pencari Kerja',
+    isi: 'Untuk interview online, tes kerja, dan menyiapkan CV.',
+    ikon: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  },
+];
+
+const LAYANAN_LAIN = [
+  {
+    judul: 'Jual Beli Laptop',
+    isi: 'Beli laptop dari stok kami. Lihat spesifikasi, kondisi, dan harganya di katalog.',
+    href: '/katalog/beli',
+    ikon: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  },
+  {
+    judul: 'Servis Laptop',
+    isi: 'Perbaikan software dan hardware. Harga lewat konsultasi WhatsApp.',
+    href: '/servis',
+    ikon: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+  },
+  {
+    judul: 'Pembuatan Software',
+    isi: 'Untuk UMKM, sekolah, instansi, dan perusahaan. Harga sesuai kebutuhan.',
+    href: '/software',
+    ikon: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
+  },
+];
+---
+
+<Layout
+  judul="Sewa Laptop Tangerang Amanah dan Terpercaya! | BRZTechnology"
+  deskripsi="Sewa laptop di Tangerang mulai Rp130 ribu per hari. Untuk kuliah, sekolah, kantor, hingga interview kerja. Bisa diantar ke tempat Anda."
+>
+  <!-- 1. HERO -->
+  <section class="border-b border-garis bg-kertas">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-16 lg:grid-cols-2 lg:py-20">
+      <div>
+        <span class="inline-block rounded-full bg-oren-muda px-3 py-1 text-xs font-semibold text-oren-teks">
+          Akan kami sesuaikan laptop terbaik sesuai kebutuhan laptop Anda!
+        </span>
+        <h1 class="mt-4 text-3xl font-extrabold leading-tight text-dongker sm:text-5xl">
+          Sewa Laptop Fleksibel, <span class="text-oren-tua">Amanah dan Terpercaya</span>
+        </h1>
+        <p class="mt-5 max-w-xl text-lg text-teks">
+          Untuk kuliah, sekolah, kantor, hingga interview kerja. Bisa diantar ke tempat Anda.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a
+            href={linkWhatsApp()}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center justify-center gap-2 rounded-lg bg-biru px-6 py-3 font-bold text-white shadow-sm hover:bg-biru-tua"
+          >
+            <IkonWhatsApp class="h-5 w-5" />
+            Sewa via WhatsApp
+          </a>
+          <a
+            href="#unit"
+            class="inline-flex items-center justify-center rounded-lg border border-garis bg-white px-6 py-3 font-semibold text-dongker hover:border-biru"
+          >
+            Lihat Unit Tersedia
+          </a>
+        </div>
+        <ul class="mt-8 space-y-2 text-sm text-teks">
+          {FAKTA_HERO.map((f) => (
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 shrink-0 text-tersedia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12l5 5L20 7" />
+              </svg>
+              {f}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <figure class="relative overflow-hidden rounded-2xl border border-garis bg-white shadow-sm">
+        <img
+          src={FOTO_HERO.src}
+          alt={FOTO_HERO.alt}
+          width={FOTO_HERO.lebar}
+          height={FOTO_HERO.tinggi}
+          class="h-auto w-full"
+        />
+        {FOTO_HERO.contoh && <LabelContoh teks="Contoh – ganti dengan foto asli" class="absolute left-3 top-3" />}
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. TARIF -->
+  <section id="tarif" class="bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+      <JudulBagian
+        judul="Tarif Sewa"
+        keterangan="Tarif sama untuk semua unit. Kami sesuaikan dengan kebutuhan terbaik Anda."
+      />
+      <div class="mt-8">
+        <DaftarTarif />
+      </div>
+      <p class="mt-6 text-sm text-teks">
+        Antar jemput gratis hingga 7 km. Di atas 7 km, ongkir mengikuti tarif Grab.{' '}
+        <a href="/sewa" class="font-semibold text-biru hover:underline">Lihat syarat lengkap</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. UNIT TERSEDIA -->
+  <section id="unit" class="scroll-mt-20 border-y border-garis bg-kertas">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <JudulBagian judul="Unit Tersedia" keterangan="Pilih unit yang ingin disewa, lalu pesan lewat WhatsApp." />
+        <a href="/katalog" class="shrink-0 text-sm font-semibold text-biru hover:underline">Lihat semua unit sewa &rarr;</a>
+      </div>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {unitTampil.map((unit) => <KartuLaptop unit={unit} mode="sewa" />)}
+      </div>
+      <p class="mt-6 text-sm text-teks">
+        Ingin membeli laptop?
+        <a href="/katalog/beli" class="font-semibold text-biru hover:underline">Lihat katalog beli &rarr;</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. COCOK UNTUK -->
+  <section class="bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+      <JudulBagian judul="Cocok untuk" />
+      <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        {COCOK_UNTUK.map((c) => (
+          <div class="rounded-xl border border-garis p-6">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-kertas text-biru">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={c.ikon} />
+            </span>
+            <h3 class="mt-4 font-bold text-dongker">{c.judul}</h3>
+            <p class="mt-1 text-sm text-teks">{c.isi}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CARA SEWA -->
+  <section class="border-y border-garis bg-kertas">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+      <JudulBagian judul="Cara Sewa" keterangan="Enam langkah, dimulai dari chat WhatsApp." />
+      <div class="mt-8">
+        <LangkahSewa />
+      </div>
+      <a href="/sewa" class="mt-6 inline-block text-sm font-semibold text-biru hover:underline">
+        Lihat syarat &amp; cara sewa lengkap &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. LAYANAN LAIN -->
+  <section class="bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+      <JudulBagian judul="Layanan Lain" />
+      <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        {LAYANAN_LAIN.map((l) => (
+          <a href={l.href} class="group rounded-xl border border-garis p-6 transition-colors hover:border-biru">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-kertas text-biru">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={l.ikon} />
+            </span>
+            <h3 class="mt-4 font-bold text-dongker">{l.judul}</h3>
+            <p class="mt-1 text-sm text-teks">{l.isi}</p>
+            <span class="mt-4 inline-block text-sm font-semibold text-biru group-hover:underline">Selengkapnya &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. KONTAK -->
+  <section class="border-t border-garis bg-kertas">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+      <div class="grid gap-8 rounded-2xl border border-garis bg-white p-6 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div>
+          <h2 class="text-2xl font-extrabold text-dongker sm:text-3xl">Mau sewa atau tanya dulu?</h2>
+          <p class="mt-2 text-teks">Chat kami lewat WhatsApp untuk cek unit, paket, dan pengantaran.</p>
+          <dl class="mt-6 grid gap-4 text-sm sm:grid-cols-3">
+            <div>
+              <dt class="text-xs text-teks">WhatsApp</dt>
+              <dd class="font-mono font-semibold text-dongker">{KONTAK.waTampil}</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-teks">Jam operasional</dt>
+              <dd class="font-semibold text-dongker">{KONTAK.jamOperasional}</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-teks">Lokasi</dt>
+              <dd class="font-semibold text-dongker">{KONTAK.lokasi}</dd>
+            </div>
+          </dl>
+        </div>
+        <a
+          href={linkWhatsApp()}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center justify-center gap-2 rounded-lg bg-oren px-6 py-3 font-bold text-dongker shadow-sm hover:bg-oren-tua"
+        >
+          <IkonWhatsApp class="h-5 w-5" />
+          Chat WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

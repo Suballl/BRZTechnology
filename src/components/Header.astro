@@ -1,0 +1,97 @@
+---
+// Header putih: logo, menu, dan tombol WhatsApp. Di HP menu dibuka lewat tombol garis tiga.
+import { MENU } from '../data/menu';
+import { linkWhatsApp } from '../data/kontak';
+import IkonWhatsApp from './IkonWhatsApp.astro';
+
+// Cari halaman yang sedang dibuka agar menunya ditandai.
+const halamanIni = Astro.url.pathname.replace(/\/$/, '') || '/';
+// Halaman di dalam folder (misalnya /katalog/beli) ikut menandai menu induknya (/katalog).
+const aktif = (href: string) =>
+  href === '/' ? halamanIni === '/' : halamanIni === href || halamanIni.startsWith(href + '/');
+---
+
+<header class="sticky top-0 z-40 border-b border-garis bg-white/95 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
+    <a href="/" class="shrink-0" aria-label="BRZTechnology - ke Beranda">
+      <img src="/logo.png" alt="Logo BRZTechnology" width="400" height="222" class="h-12 w-auto" />
+    </a>
+
+    <!-- Menu untuk layar lebar (laptop/komputer) -->
+    <nav class="hidden h-full lg:block" aria-label="Menu utama">
+      <ul class="flex h-full items-center gap-6 text-sm font-medium">
+        {MENU.map((item) => (
+          <li class="h-full">
+            <a
+              href={item.href}
+              class:list={[
+                'flex h-full items-center border-b-2 transition-colors',
+                aktif(item.href)
+                  ? 'border-oren text-oren-teks'
+                  : 'border-transparent text-teks hover:text-dongker',
+              ]}
+              aria-current={aktif(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a
+      href={linkWhatsApp()}
+      target="_blank"
+      rel="noopener"
+      class="hidden items-center gap-2 rounded-lg bg-biru px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-biru-tua lg:inline-flex"
+    >
+      <IkonWhatsApp class="h-4 w-4" />
+      WhatsApp
+    </a>
+
+    <!-- Tombol menu untuk HP -->
+    <button
+      id="tombol-menu"
+      type="button"
+      class="rounded-md p-2 text-dongker hover:bg-kertas lg:hidden"
+      aria-label="Buka menu"
+      aria-expanded="false"
+      aria-controls="menu-hp"
+    >
+      <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Menu untuk HP (tersembunyi sampai tombol ditekan) -->
+  <nav id="menu-hp" class="hidden border-t border-garis bg-white lg:hidden" aria-label="Menu utama">
+    <ul class="mx-auto max-w-6xl px-4 py-2">
+      {MENU.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class:list={[
+              'block rounded-md px-3 py-3 font-medium',
+              aktif(item.href) ? 'bg-oren-muda text-oren-teks' : 'text-teks hover:bg-kertas',
+            ]}
+            aria-current={aktif(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  // Buka/tutup menu HP saat tombol garis tiga ditekan.
+  const tombol = document.getElementById('tombol-menu');
+  const menu = document.getElementById('menu-hp');
+  tombol?.addEventListener('click', () => {
+    const terbuka = menu?.classList.toggle('hidden') === false;
+    tombol.setAttribute('aria-expanded', String(terbuka));
+    tombol.setAttribute('aria-label', terbuka ? 'Tutup menu' : 'Buka menu');
+  });
+</script>

@@ -1,0 +1,16 @@
+﻿---
+// Tombol WhatsApp yang melayang di kanan bawah layar.
+import { linkWhatsApp } from '../data/kontak';
+import IkonWhatsApp from './IkonWhatsApp.astro';
+---
+
+<a
+  href={linkWhatsApp()}
+  target="_blank"
+  rel="noopener"
+  aria-label="Chat WhatsApp BRZTechnology"
+  class="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full bg-wa p-3.5 text-white shadow-lg transition-transform hover:scale-105 sm:px-5"
+>
+  <IkonWhatsApp class="h-7 w-7" />
+  <span class="hidden font-bold sm:inline">Chat WhatsApp</span>
+</a>

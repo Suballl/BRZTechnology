@@ -1,0 +1,15 @@
+# hasil build
+dist/
+.astro/
+
+# paket yang diunduh npm
+node_modules/
+
+# file rahasia dan pengaturan lokal
+.env
+.env.*
+.vercel/
+
+# file sistem
+.DS_Store
+Thumbs.db

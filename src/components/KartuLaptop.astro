@@ -1,0 +1,205 @@
+---
+// Kartu satu unit laptop, dalam dua mode:
+//   mode "sewa" -> tampil tarif sewa, tanpa harga jual
+//   mode "beli" -> tampil harga jual, kondisi, dan minus, tanpa tarif sewa
+// Unit terjual tidak dikirim ke kartu ini (sudah disaring di laptop.ts).
+import type { Laptop } from '../data/laptop';
+import { linkSewaUnit, linkBeliUnit } from '../data/laptop';
+import { TARIF } from '../data/sewa';
+import { formatRupiah, formatTanggal } from '../lib/format';
+import LabelContoh from './LabelContoh.astro';
+
+interface Props {
+  unit: Laptop;
+  mode: 'sewa' | 'beli';
+}
+const { unit, mode } = Astro.props;
+
+const disewa = unit.status === 'disewa';
+const tarifHarian = TARIF[0];
+
+const spesifikasi = [
+  { label: 'Prosesor', nilai: unit.prosesor },
+  { label: 'RAM', nilai: unit.ram },
+  { label: 'Penyimpanan', nilai: unit.penyimpanan },
+  { label: 'Layar', nilai: unit.layar },
+];
+---
+
+<article class="flex w-full flex-col overflow-hidden rounded-xl border border-garis bg-white shadow-[0_1px_2px_rgba(14,30,54,0.05)]">
+  <div class="relative aspect-[16/10] bg-kertas" data-slide-wadah>
+    <div
+      class="flex h-full snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      data-slide-jalur
+    >
+      {unit.foto.map((src, i) => (
+        <img
+          src={src}
+          alt={`Foto ${unit.nama}${unit.foto.length > 1 ? ` (${i + 1} dari ${unit.foto.length})` : ''}`}
+          width="1200"
+          height="750"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full shrink-0 snap-center object-cover"
+        />
+      ))}
+    </div>
+    {unit.foto.length > 1 && (
+      <>
+        <button
+          type="button"
+          class="absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-dongker shadow-sm hover:bg-white disabled:opacity-0"
+          aria-label="Foto sebelumnya"
+          data-slide-ke="-1"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+        </button>
+        <button
+          type="button"
+          class="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-dongker shadow-sm hover:bg-white disabled:opacity-0"
+          aria-label="Foto berikutnya"
+          data-slide-ke="1"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+        </button>
+        <div class="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-white/90 px-2 py-1.5 shadow-sm" aria-hidden="true">
+          {unit.foto.map((_, i) => (
+            <span class:list={['h-1.5 rounded-full transition-all', i === 0 ? 'w-4 bg-biru' : 'w-1.5 bg-dongker/25']} data-slide-titik></span>
+          ))}
+        </div>
+      </>
+    )}
+    {unit.contoh && <LabelContoh class="absolute left-3 top-3" />}
+    <span
+      class:list={[
+        'absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-xs font-semibold shadow-sm',
+        disewa ? 'text-disewa' : 'text-tersedia',
+      ]}
+    >
+      <span class:list={['h-2 w-2 rounded-full', disewa ? 'bg-disewa' : 'bg-tersedia']}></span>
+      {disewa ? 'Sedang disewa' : 'Tersedia'}
+    </span>
+  </div>
+
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="text-lg font-bold text-dongker">{unit.nama}</h3>
+
+    <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+      {spesifikasi.map((s) => (
+        <div>
+          <dt class="text-xs text-teks">{s.label}</dt>
+          <dd class="font-semibold text-dongker">{s.nilai}</dd>
+        </div>
+      ))}
+    </dl>
+
+    {unit.fitur && unit.fitur.length > 0 && (
+      <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Fitur">
+        {unit.fitur.map((f) => (
+          <li class="rounded-full border border-garis px-2.5 py-0.5 text-xs font-medium text-dongker">{f}</li>
+        ))}
+      </ul>
+    )}
+
+    {mode === 'beli' && (
+      <dl class="mt-4 space-y-1 rounded-lg bg-kertas px-3 py-2.5 text-sm">
+        <div class="flex gap-2">
+          <dt class="w-16 shrink-0 text-teks">Kondisi</dt>
+          <dd class="font-semibold text-dongker">{unit.kondisi}</dd>
+        </div>
+        {unit.minus && (
+          <div class="flex gap-2">
+            <dt class="w-16 shrink-0 text-teks">Minus</dt>
+            <dd class="font-semibold text-dongker">{unit.minus}</dd>
+          </div>
+        )}
+      </dl>
+    )}
+
+    <div class="mt-auto pt-5">
+      {mode === 'sewa' ? (
+        <>
+          <div class="flex items-baseline justify-between border-t border-garis pt-4">
+            <span class="text-xs text-teks">Tarif sewa</span>
+            <span>
+              <span class="font-mono text-lg font-bold text-dongker">{formatRupiah(tarifHarian.harga)}</span>
+              <span class="text-sm text-teks">/{tarifHarian.satuan}</span>
+            </span>
+          </div>
+          {disewa && (
+            <p class="mt-4 rounded-lg bg-kertas px-3 py-2 text-center text-sm text-teks">
+              Tersedia lagi <span class="font-semibold text-dongker">{formatTanggal(unit.tanggalTersedia)}</span>
+            </p>
+          )}
+          <a
+            href={linkSewaUnit(unit)}
+            target="_blank"
+            rel="noopener"
+            class:list={[
+              'block rounded-lg px-3 py-2.5 text-center text-sm font-semibold',
+              disewa
+                ? 'mt-3 border border-biru text-biru hover:bg-biru hover:text-white'
+                : 'mt-4 bg-biru text-white hover:bg-biru-tua',
+            ]}
+          >
+            {disewa ? 'Pesan untuk Tanggal Itu' : 'Sewa Unit Ini'}
+          </a>
+        </>
+      ) : (
+        <>
+          <div class="flex items-baseline justify-between border-t border-garis pt-4">
+            <span class="text-xs text-teks">Harga</span>
+            <span class="font-mono text-lg font-bold text-dongker">{formatRupiah(unit.hargaJual)}</span>
+          </div>
+          {disewa && (
+            <p class="mt-4 rounded-lg bg-kertas px-3 py-2 text-center text-sm text-teks">
+              Bisa dipesan, siap <span class="font-semibold text-dongker">{formatTanggal(unit.tanggalTersedia)}</span>
+            </p>
+          )}
+          <a
+            href={linkBeliUnit(unit)}
+            target="_blank"
+            rel="noopener"
+            class:list={[
+              'block rounded-lg px-3 py-2.5 text-center text-sm font-semibold',
+              disewa
+                ? 'mt-3 border border-biru text-biru hover:bg-biru hover:text-white'
+                : 'mt-4 bg-biru text-white hover:bg-biru-tua',
+            ]}
+          >
+            {disewa ? 'Pesan Unit Ini' : 'Beli Unit Ini'}
+          </a>
+        </>
+      )}
+    </div>
+  </div>
+</article>
+
+<script>
+  // Slide foto unit: geser dengan jari atau tombol panah. Tidak berjalan otomatis.
+  document.querySelectorAll<HTMLElement>('[data-slide-wadah]').forEach((wadah) => {
+    const jalur = wadah.querySelector<HTMLElement>('[data-slide-jalur]');
+    const tombol = wadah.querySelectorAll<HTMLButtonElement>('[data-slide-ke]');
+    const titik = wadah.querySelectorAll<HTMLElement>('[data-slide-titik]');
+    if (!jalur || tombol.length === 0) return;
+    const jumlah = jalur.children.length;
+    const aktif = () => Math.round(jalur.scrollLeft / jalur.clientWidth);
+    const perbarui = () => {
+      const i = aktif();
+      tombol.forEach((b) => (b.disabled = b.dataset.slideKe === '-1' ? i === 0 : i === jumlah - 1));
+      titik.forEach((t, n) => {
+        t.classList.toggle('w-4', n === i);
+        t.classList.toggle('bg-biru', n === i);
+        t.classList.toggle('w-1.5', n !== i);
+        t.classList.toggle('bg-dongker/25', n !== i);
+      });
+    };
+    tombol.forEach((b) =>
+      b.addEventListener('click', () => {
+        jalur.scrollTo({ left: (aktif() + Number(b.dataset.slideKe)) * jalur.clientWidth });
+      }),
+    );
+    jalur.addEventListener('scroll', perbarui, { passive: true });
+    perbarui();
+  });
+</script>
